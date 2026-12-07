@@ -45,10 +45,10 @@ public class ContaEnergia {
             total = valorConsumo;
             return total;
         }
-        double ilum = valorConsumo*0.025;
-        double soma = valorConsumo+ilum;
-        double icms = soma * 0.22;
-        total = soma + icms;
+           double ilum = valorConsumo*0.025;
+      double soma = valorConsumo+ilum;
+             double icms = soma * 0.22;
+         total = soma + icms;
         return total;
     }
 
@@ -62,6 +62,6 @@ public class ContaEnergia {
 
     public String resumo(){
         double v = Math.round(calcularValor()*100)/100.0;
-        return "Mes: "+ mes +" | Consumo: "+consumo()+" KWh | Valor: R$ "+v;
+        return "Mes: "+ mes +"  Consumo: "+consumo()+" KWh   Valor: R$ "+v;
     }
 }
