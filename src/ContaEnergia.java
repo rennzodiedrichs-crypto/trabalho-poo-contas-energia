@@ -1,21 +1,28 @@
 public class ContaEnergia {
+
     private String mes;
     private int leituraAnterior;
     private int leituraAtual;
+    private double tarifa = 0.92;
 
-    public ContaEnergia(String mes, int leituraAnterior, int leituraAtual) {
+    public ContaEnergia(String mes, int leituraAnterior, int leituraAtual){
         this.mes = mes;
         this.leituraAnterior = leituraAnterior;
-        if (leituraAtual < leituraAnterior) {
-            System.out.println("Leitura invalida no mes " + mes + ", a leitura atual nao pode ser menor que a anterior");
+        if(leituraAtual<leituraAnterior){
+            System.out.println("Leitura invalida no mes "+mes+" a leitura atual nao pode ser menor que a anterior!!");
             this.leituraAtual = leituraAnterior;
-        } else {
-            this.leituraAtual = leituraAtual;
+        }
+        else{
+            this.leituraAtual=leituraAtual;
         }
     }
 
     public String getMes() {
         return mes;
+    }
+
+    public int getLeituraAtual(){
+        return leituraAtual;
     }
 
     public void setMes(String mes) {
@@ -26,35 +33,35 @@ public class ContaEnergia {
         return leituraAnterior;
     }
 
-    public int getLeituraAtual() {
-        return leituraAtual;
-    }
-
-    public int consumo() {
-        return leituraAtual - leituraAnterior;
+    public int consumo(){
+        int c = leituraAtual - leituraAnterior;
+        return c;
     }
 
     public double calcularValor() {
-        double valorConsumo = consumo() * 0.92;
-        if (consumo() < 90) {
-            return valorConsumo;
+        double valorConsumo = consumo()*tarifa;
+        double total = 0;
+        if (consumo() < 90){
+            total = valorConsumo;
+            return total;
         }
-        double iluminacao = valorConsumo * 0.025;
-        double soma = valorConsumo + iluminacao;
+        double ilum = valorConsumo*0.025;
+        double soma = valorConsumo+ilum;
         double icms = soma * 0.22;
-        return soma + icms;
+        total = soma + icms;
+        return total;
     }
 
-    public ContaEnergia maisCara(ContaEnergia outra) {
-        if (this.calcularValor() > outra.calcularValor()) {
+    public ContaEnergia maisCara(ContaEnergia outra){
+        if(this.calcularValor() > outra.calcularValor()){
             return this;
-        } else {
+        }else {
             return outra;
         }
     }
 
-    public String resumo() {
-        double valor = Math.round(calcularValor() * 100) / 100.0;
-        return "Mes: " + mes + " | Consumo: " + consumo() + " KWh | Valor: R$ " + valor;
+    public String resumo(){
+        double v = Math.round(calcularValor()*100)/100.0;
+        return "Mes: "+ mes +" | Consumo: "+consumo()+" KWh | Valor: R$ "+v;
     }
 }
