@@ -1,24 +1,20 @@
 public class Imovel {
-    private int codigoRegistro;
+    private int codigo;
     private String proprietario;
-    private ContaEnergia[] contas;
-    private int quantidadeContas;
+    private ContaEnergia[] contas = new ContaEnergia[12];
+    private int qtd = 0;
 
-    public static final int MAXIMO_CONTAS = 12;
-
-    public Imovel(int codigoRegistro, String proprietario) {
-        this.codigoRegistro = codigoRegistro;
+    public Imovel(int codigo, String proprietario) {
+        this.codigo = codigo;
         this.proprietario = proprietario;
-        this.contas = new ContaEnergia[MAXIMO_CONTAS];
-        this.quantidadeContas = 0;
     }
 
-    public int getCodigoRegistro() {
-        return codigoRegistro;
+    public int getCodigo() {
+        return codigo;
     }
 
-    public void setCodigoRegistro(int codigoRegistro) {
-        this.codigoRegistro = codigoRegistro;
+    public void setCodigo(int codigo) {
+        this.codigo = codigo;
     }
 
     public String getProprietario() {
@@ -29,98 +25,58 @@ public class Imovel {
         this.proprietario = proprietario;
     }
 
-    public int getQuantidadeContas() {
-        return quantidadeContas;
-    }
-
-    public void adicionarConta(ContaEnergia conta) {
-        if (quantidadeContas < MAXIMO_CONTAS) {
-            contas[quantidadeContas] = conta;
-            quantidadeContas++;
+    public void addConta(ContaEnergia conta) {
+        if (qtd < 12) {
+            contas[qtd] = conta;
+            qtd++;
         } else {
-            for (int i = 0; i < MAXIMO_CONTAS - 1; i++) {
-                contas[i] = contas[i + 1];
-            }
-            contas[MAXIMO_CONTAS - 1] = conta;
+            System.out.println("O imovel ja tem as 12 contas cadastradas");
         }
     }
 
-    public double calcularValorMedio() {
-        if (quantidadeContas == 0) {
+    public double media() {
+        if (qtd == 0) {
             return 0;
         }
         double soma = 0;
-        for (int i = 0; i < quantidadeContas; i++) {
-            soma = soma + contas[i].calcularValorTotal();
+        for (int i = 0; i < qtd; i++) {
+            soma = soma + contas[i].calcularValor();
         }
-        return soma / quantidadeContas;
+        return soma / qtd;
     }
 
     public ContaEnergia contaMaisCara() {
-        if (quantidadeContas == 0) {
-            return null;
+        ContaEnergia maior = contas[0];
+        for (int i = 1; i < qtd; i++) {
+            maior = maior.maisCara(contas[i]);
         }
-        ContaEnergia maisCara = contas[0];
-        for (int i = 1; i < quantidadeContas; i++) {
-            maisCara = ContaEnergia.compararContas(maisCara, contas[i]);
-        }
-        return maisCara;
+        return maior;
     }
 
-    public double valorContaMaisCara() {
-        ContaEnergia maisCara = contaMaisCara();
-        if (maisCara == null) {
-            return 0;
-        }
-        return maisCara.calcularValorTotal();
-    }
-
-    public void relatorioContasAcimaDaMedia() {
-        System.out.println("### CONTAS ACIMA DA MEDIA - IMOVEL " + codigoRegistro + " ###");
-        if (quantidadeContas == 0) {
-            System.out.println("Nao ha contas cadastradas");
-            return;
-        }
-        double media = calcularValorMedio();
-        System.out.println("Valor medio: R$ " + String.format("%.2f", media));
-        int encontradas = 0;
-        for (int i = 0; i < quantidadeContas; i++) {
-            if (contas[i].calcularValorTotal() > media) {
+    public void relatorioAcimaDaMedia() {
+        double media = media();
+        System.out.println("Contas acima da media - Imovel " + codigo);
+        System.out.println("Media: R$ " + Math.round(media * 100) / 100.0);
+        for (int i = 0; i < qtd; i++) {
+            if (contas[i].calcularValor() > media) {
                 System.out.println(contas[i].resumo());
-                encontradas++;
             }
-        }
-        if (encontradas == 0) {
-            System.out.println("Nenhuma conta acima da media");
         }
     }
 
     public void relatorioAnual() {
-        System.out.println("### RESUMO ANUAL - IMOVEL " + codigoRegistro + " - " + proprietario + " ###");
-        if (quantidadeContas == 0) {
-            System.out.println("Nao ha contas cadastradas");
-            return;
-        }
-        int consumoTotal = 0;
-        double valorTotal = 0;
-        for (int i = 0; i < quantidadeContas; i++) {
+        System.out.println("Resumo anual - Imovel " + codigo + " - " + proprietario);
+        for (int i = 0; i < qtd; i++) {
             System.out.println(contas[i].resumo());
-            consumoTotal = consumoTotal + contas[i].calcularConsumo();
-            valorTotal = valorTotal + contas[i].calcularValorTotal();
         }
-        System.out.println("Consumo total: " + consumoTotal + " KWh");
-        System.out.println("Valor total pago: R$ " + String.format("%.2f", valorTotal));
-        System.out.println("Valor medio: R$ " + String.format("%.2f", calcularValorMedio()));
-        System.out.println("Conta mais cara: R$ " + String.format("%.2f", valorContaMaisCara())
-                + " (" + contaMaisCara().getMesReferencia() + ")");
+        System.out.println("Conta mais cara: " + contaMaisCara().resumo());
     }
 
     @Override
     public String toString() {
         return "Imovel{" +
-                "codigoRegistro=" + codigoRegistro +
+                "codigo=" + codigo +
                 ", proprietario='" + proprietario + '\'' +
-                ", quantidadeContas=" + quantidadeContas +
                 '}';
     }
 }
